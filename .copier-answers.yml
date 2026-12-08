@@ -1,0 +1,18 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: 0.1.1
+_src_path: git@github.com:konradmichalik/php-package-template.git
+author_email: hej@konradmichalik.dev
+author_name: Konrad Michalik
+cgl: true
+composer_name: konradmichalik/php-cs-fixer-preset
+copyright_year: 2025
+description: Preset configuration for PHP-CS-Fixer
+license: GPL-3.0-or-later
+maintainer: konradmichalik
+own_tests: false
+package_name: php-cs-fixer-preset
+php_max: '8.6'
+php_min: '8.2'
+php_namespace: KonradMichalik\PhpCsFixerPreset
+rector: true
+vendor: konradmichalik
