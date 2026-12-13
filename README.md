@@ -16,6 +16,13 @@ This package provides a basic [PHP-CS-Fixer](https://github.com/PHP-CS-Fixer/PHP
 > [!IMPORTANT]
 > This package is intended for use in my personal projects only. It is not designed for general use.
 
+## ✨ Features
+
+- `DefaultSet` based on `@Symfony` and `@Symfony:risky`, with its own additions and adjustments
+- File header comments, configured by hand or read from `composer.json`, optionally with the license text
+- `TYPO3RuleSet` for the rules of `typo3/coding-standards`
+- A finder that honors `.gitignore` and skips `vendor` and `node_modules`
+
 ## 🔥 Installation
 
 [![Packagist](https://img.shields.io/packagist/v/konradmichalik/php-cs-fixer-preset?label=version&logo=packagist)](https://packagist.org/packages/konradmichalik/php-cs-fixer-preset)
@@ -43,6 +50,8 @@ return Config::create()
 ```bash
 vendor/bin/php-cs-fixer fix --dry-run
 ```
+
+The dry run lists every file the preset would change and ends with `Found 1 of 1 files that can be fixed`, without touching them.
 
 ## ⚡ Usage
 
@@ -115,6 +124,8 @@ return Config::create(skipDefaultSet: true)
 ;
 ```
 
+## 📖 How it works
+
 ### Rejected rules
 
 Evaluated in a dry run over 24 repositories and left out of the `DefaultSet` on purpose:
@@ -134,6 +145,10 @@ Evaluated in a dry run over 24 repositories and left out of the `DefaultSet` on 
 | `ErickSkrauch/*`, `PedroTroller/line_break_between_method_arguments` | Layout only |
 
 `PhpCsFixerCustomFixers/typed_class_constant` requires PHP 8.3 and is deferred until it is the minimum version.
+
+## 🧑‍💻 Contributing
+
+Please have a look at [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## 💎 Credits
 
