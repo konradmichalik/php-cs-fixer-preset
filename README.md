@@ -25,9 +25,28 @@ This package provides a basic [PHP-CS-Fixer](https://github.com/PHP-CS-Fixer/PHP
 composer require konradmichalik/php-cs-fixer-preset --dev
 ```
 
+## 🚀 Quick start
+
+Create `.php-cs-fixer.php` in the project root and run PHP-CS-Fixer:
+
+```php
+<?php
+
+use KonradMichalik\PhpCsFixerPreset\Config;
+use Symfony\Component\Finder\Finder;
+
+return Config::create()
+    ->withFinder(static fn (Finder $finder) => $finder->in(__DIR__))
+;
+```
+
+```bash
+vendor/bin/php-cs-fixer fix --dry-run
+```
+
 ## ⚡ Usage
 
-Configure PHP-CS-Fixer in your `.php-cs-fixer.php` file:
+A full `.php-cs-fixer.php` with file headers and custom rules:
 
 ```php
 use KonradMichalik\PhpCsFixerPreset\Config;
@@ -63,16 +82,13 @@ return Config::create()
 ;
 ```
 
-> [!TIP]
-> Pass `detectLicense: true` to `Header::fromComposer()` to render the license text for `GPL-2.0-or-later`, `GPL-3.0-or-later` and `proprietary` packages based on the `license` field in `composer.json`.
-
 > [!NOTE]
-> The default finder only matches PHP files, honors `.gitignore` and skips directories named `vendor` and `node_modules` at any depth. Adjust it with `withFinder()`.
+>
+> - Pass `detectLicense: true` to `Header::fromComposer()` to render the license text for `GPL-2.0-or-later`, `GPL-3.0-or-later` and `proprietary` packages based on the `license` field in `composer.json`.
+> - The default finder only matches PHP files, honors `.gitignore` and skips directories named `vendor` and `node_modules` at any depth. Adjust it with `withFinder()`.
+> - `withRule()` and `RuleSet::add()` merge on rule level: a rule's configuration replaces any previous configuration of the same rule completely. Pass the full option set when overriding a configured rule.
 
-> [!NOTE]
-> `withRule()` and `RuleSet::add()` merge on rule level: a rule's configuration replaces any previous configuration of the same rule completely. Pass the full option set when overriding a configured rule.
-
-## 🧩 TYPO3
+### TYPO3
 
 `TYPO3RuleSet` applies the rules of [`typo3/coding-standards`](https://github.com/TYPO3/coding-standards), which has to be installed separately:
 
@@ -99,7 +115,7 @@ return Config::create(skipDefaultSet: true)
 ;
 ```
 
-## 🚫 Rejected rules
+### Rejected rules
 
 Evaluated in a dry run over 24 repositories and left out of the `DefaultSet` on purpose:
 
@@ -125,4 +141,4 @@ This project is highly inspired by the fabulous [php-cs-fixer-config](https://gi
 
 ## ⭐ License
 
-This project is licensed under [GNU General Public License 3.0 (or later)](LICENSE).
+This project is licensed under [GNU General Public License 3.0 (or later)](LICENSE.md).
