@@ -43,7 +43,7 @@ composer test            # phpunit without coverage
 composer test:coverage   # XDEBUG_MODE=coverage phpunit, reports to .build/coverage/
 ```
 
-Tests live in `tests/src/`. Locally, coverage needs Xdebug. CI runs the tests through the shared reusable workflow `tests-php.yml` on PHP 8.2, 8.3, 8.4 and 8.5, and lint plus static analysis through `cgl.yml` on PHP 8.4. Both are thin wrappers, there is no inline CI logic here.
+Tests live in `tests/src/`. Locally, coverage needs Xdebug. CI runs the tests through the shared reusable workflow `tests-php.yml` on PHP 8.2 to 8.6 with highest and lowest dependencies, and lint plus static analysis through `cgl.yml` on PHP 8.4. Both are thin wrappers, there is no inline CI logic here. `docs-check.yml` runs the shared repo-docs check (check-docs and markdownlint) on pull requests and pushes to `main` and blocks on errors.
 
 ## Code style and static analysis
 

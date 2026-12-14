@@ -16,6 +16,13 @@ This package provides a basic [PHP-CS-Fixer](https://github.com/PHP-CS-Fixer/PHP
 > [!IMPORTANT]
 > This package is intended for use in my personal projects only. It is not designed for general use.
 
+## ✨ Features
+
+- `DefaultSet` based on `@Symfony` and `@Symfony:risky`, with its own additions and adjustments
+- File header comments, configured by hand or read from `composer.json`, optionally with the license text
+- `TYPO3RuleSet` for the rules of `typo3/coding-standards`
+- A finder that honors `.gitignore` and skips `vendor` and `node_modules`
+
 ## 🔥 Installation
 
 [![Packagist](https://img.shields.io/packagist/v/konradmichalik/php-cs-fixer-preset?label=version&logo=packagist)](https://packagist.org/packages/konradmichalik/php-cs-fixer-preset)
@@ -25,9 +32,30 @@ This package provides a basic [PHP-CS-Fixer](https://github.com/PHP-CS-Fixer/PHP
 composer require konradmichalik/php-cs-fixer-preset --dev
 ```
 
+## 🚀 Quick start
+
+Create `.php-cs-fixer.php` in the project root and run PHP-CS-Fixer:
+
+```php
+<?php
+
+use KonradMichalik\PhpCsFixerPreset\Config;
+use Symfony\Component\Finder\Finder;
+
+return Config::create()
+    ->withFinder(static fn (Finder $finder) => $finder->in(__DIR__))
+;
+```
+
+```bash
+vendor/bin/php-cs-fixer fix --dry-run
+```
+
+The dry run lists every file the preset would change and ends with `Found 1 of 1 files that can be fixed`, without touching them.
+
 ## ⚡ Usage
 
-Configure PHP-CS-Fixer in your `.php-cs-fixer.php` file:
+A full `.php-cs-fixer.php` with file headers and custom rules:
 
 ```php
 use KonradMichalik\PhpCsFixerPreset\Config;
@@ -63,16 +91,13 @@ return Config::create()
 ;
 ```
 
-> [!TIP]
-> Pass `detectLicense: true` to `Header::fromComposer()` to render the license text for `GPL-2.0-or-later`, `GPL-3.0-or-later` and `proprietary` packages based on the `license` field in `composer.json`.
-
 > [!NOTE]
-> The default finder only matches PHP files, honors `.gitignore` and skips directories named `vendor` and `node_modules` at any depth. Adjust it with `withFinder()`.
+>
+> - Pass `detectLicense: true` to `Header::fromComposer()` to render the license text for `GPL-2.0-or-later`, `GPL-3.0-or-later` and `proprietary` packages based on the `license` field in `composer.json`.
+> - The default finder only matches PHP files, honors `.gitignore` and skips directories named `vendor` and `node_modules` at any depth. Adjust it with `withFinder()`.
+> - `withRule()` and `RuleSet::add()` merge on rule level: a rule's configuration replaces any previous configuration of the same rule completely. Pass the full option set when overriding a configured rule.
 
-> [!NOTE]
-> `withRule()` and `RuleSet::add()` merge on rule level: a rule's configuration replaces any previous configuration of the same rule completely. Pass the full option set when overriding a configured rule.
-
-## 🧩 TYPO3
+### TYPO3
 
 `TYPO3RuleSet` applies the rules of [`typo3/coding-standards`](https://github.com/TYPO3/coding-standards), which has to be installed separately:
 
@@ -99,7 +124,9 @@ return Config::create(skipDefaultSet: true)
 ;
 ```
 
-## 🚫 Rejected rules
+## 📖 How it works
+
+### Rejected rules
 
 Evaluated in a dry run over 24 repositories and left out of the `DefaultSet` on purpose:
 
@@ -119,10 +146,14 @@ Evaluated in a dry run over 24 repositories and left out of the `DefaultSet` on 
 
 `PhpCsFixerCustomFixers/typed_class_constant` requires PHP 8.3 and is deferred until it is the minimum version.
 
+## 🧑‍💻 Contributing
+
+Please have a look at [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## 💎 Credits
 
 This project is highly inspired by the fabulous [php-cs-fixer-config](https://github.com/eliashaeussler/php-cs-fixer-config) package by [Elias Häußler](https://github.com/eliashaeussler).
 
 ## ⭐ License
 
-This project is licensed under [GNU General Public License 3.0 (or later)](LICENSE).
+This project is licensed under [GNU General Public License 3.0 (or later)](LICENSE.md).
