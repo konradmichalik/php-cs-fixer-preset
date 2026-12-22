@@ -8,3 +8,9 @@ parameters:
 		- src
 		- tests/src
 	treatPhpDocTypesAsCertain: false
+	ignoreErrors:
+		# Tests pin enum values as literals on purpose
+		-
+			identifier: staticMethod.alreadyNarrowedType
+			path: tests/src/Package/TypeTest.php
+			reportUnmatched: false
