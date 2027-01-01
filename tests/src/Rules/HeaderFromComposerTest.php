@@ -349,7 +349,7 @@ final class HeaderFromComposerTest extends TestCase
 
         self::assertInstanceOf(CopyrightRange::class, $header->copyrightRange);
         self::assertSame(2020, $header->copyrightRange->from);
-        self::assertStringContainsString('2020', $header->__toString());
+        self::assertStringContainsString('(c) 2020 John Doe <john@example.com>', $header->__toString());
 
         unlink($tmpFile);
     }

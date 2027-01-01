@@ -93,6 +93,7 @@ return Config::create()
 
 > [!NOTE]
 >
+> - `CopyrightRange::from(2025)` and the `copyright` year in the `extra` section of `composer.json` render only the start year, so headers stay valid when the year changes. Pass an end year for a range: `CopyrightRange::from(2020, 2025)`.
 > - Pass `detectLicense: true` to `Header::fromComposer()` to render the license text for `GPL-2.0-or-later`, `GPL-3.0-or-later` and `proprietary` packages based on the `license` field in `composer.json`.
 > - The default finder only matches PHP files, honors `.gitignore` and skips directories named `vendor` and `node_modules` at any depth. Adjust it with `withFinder()`.
 > - `withRule()` and `RuleSet::add()` merge on rule level: a rule's configuration replaces any previous configuration of the same rule completely. Pass the full option set when overriding a configured rule.
