@@ -5,7 +5,7 @@ declare(strict_types=1);
 /*
  * This file is part of the "php-cs-fixer-preset" Composer package.
  *
- * (c) 2025-2026 Konrad Michalik <hej@konradmichalik.dev>
+ * (c) 2025 Konrad Michalik <hej@konradmichalik.dev>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -42,13 +42,13 @@ final class CopyrightRangeTest extends TestCase
         self::assertSame(2025, $range->to);
     }
 
-    public function testFromCreatesRangeWithCurrentYearAsTo(): void
+    public function testFromWithoutEndYearRendersOnlyTheStartYear(): void
     {
         $range = CopyrightRange::from(2020);
-        $currentYear = (int) date('Y');
 
         self::assertSame(2020, $range->from);
-        self::assertSame($currentYear, $range->to);
+        self::assertSame(2020, $range->to);
+        self::assertSame('2020', (string) $range);
     }
 
     public function testFromAcceptsSpecificToYear(): void
@@ -64,13 +64,6 @@ final class CopyrightRangeTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
 
         CopyrightRange::from(2030, 2020);
-    }
-
-    public function testFromWithFutureYearAndNoEndYearRendersSingleYear(): void
-    {
-        $nextYear = (int) date('Y') + 1;
-
-        self::assertSame((string) $nextYear, CopyrightRange::from($nextYear)->__toString());
     }
 
     public function testToStringReturnsSingleYearWhenFromIsNull(): void
@@ -99,14 +92,6 @@ final class CopyrightRangeTest extends TestCase
         $range = CopyrightRange::from(2020, 2025);
 
         self::assertSame('2020-2025', $range->__toString());
-    }
-
-    public function testFromUsesCurrentYearWhenToIsNotProvided(): void
-    {
-        $range = CopyrightRange::from(2020);
-        $currentYear = (int) date('Y');
-
-        self::assertSame((string) $currentYear, (string) $range->to);
     }
 
     public function testCreateReturnsInstanceWithOnlyToYear(): void

@@ -5,7 +5,7 @@ declare(strict_types=1);
 /*
  * This file is part of the "php-cs-fixer-preset" Composer package.
  *
- * (c) 2025-2026 Konrad Michalik <hej@konradmichalik.dev>
+ * (c) 2025 Konrad Michalik <hej@konradmichalik.dev>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -17,7 +17,6 @@ use InvalidArgumentException;
 use Stringable;
 
 use function date;
-use function max;
 use function sprintf;
 
 /**
@@ -53,7 +52,8 @@ final readonly class CopyrightRange implements Stringable
 
     public static function from(int $year, ?int $to = null): self
     {
-        $to ??= max($year, self::getCurrentYear());
+        // Never fall back to the current year: it would invalidate every file header on January 1st.
+        $to ??= $year;
 
         if ($year > $to) {
             throw new InvalidArgumentException(sprintf('Copyright start year %d must not be after end year %d.', $year, $to));
