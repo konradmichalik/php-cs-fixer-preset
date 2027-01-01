@@ -4,7 +4,7 @@ Thank you for considering contributing to this project! Every contribution is we
 
 ## Requirements
 
-- PHP ~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0
+- PHP ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0
 - Composer >= 2.0
 
 ## Preparation

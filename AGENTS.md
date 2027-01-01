@@ -7,7 +7,7 @@ Guidance for coding agents working in this repository.
 A PHP Composer package that provides a preset configuration for PHP CS Fixer. It is intended for personal use by the author and inspired by `eliashaeussler/php-cs-fixer-config`.
 
 - Package: `konradmichalik/php-cs-fixer-preset`, license GPL-3.0-or-later
-- PHP `~8.2 || ~8.3 || ~8.4 || ~8.5`, `friendsofphp/php-cs-fixer` `^3.92`, `symfony/finder`, `ext-ctype`
+- PHP `~8.3 || ~8.4 || ~8.5`, `friendsofphp/php-cs-fixer` `^3.92`, `symfony/finder`, `ext-ctype`
 - Optional: `typo3/coding-standards`, required for `TYPO3RuleSet`
 
 ## Structure
@@ -43,13 +43,13 @@ composer test            # phpunit without coverage
 composer test:coverage   # XDEBUG_MODE=coverage phpunit, reports to .build/coverage/
 ```
 
-Tests live in `tests/src/`. Locally, coverage needs Xdebug. CI runs the tests through the shared reusable workflow `tests-php.yml` on PHP 8.2 to 8.6 with highest and lowest dependencies, and lint plus static analysis through `cgl.yml` on PHP 8.4. Both are thin wrappers, there is no inline CI logic here. `docs-check.yml` runs the shared repo-docs check (check-docs and markdownlint) on pull requests and pushes to `main` and blocks on errors.
+Tests live in `tests/src/`. Locally, coverage needs Xdebug. CI runs the tests through the shared reusable workflow `tests-php.yml` on PHP 8.3 to 8.6 with highest and lowest dependencies, and lint plus static analysis through `cgl.yml` on PHP 8.4. Both are thin wrappers, there is no inline CI logic here. `docs-check.yml` runs the shared repo-docs check (check-docs and markdownlint) on pull requests and pushes to `main` and blocks on errors.
 
 ## Code style and static analysis
 
 - PHP CS Fixer uses this package's own preset (`.php-cs-fixer.php`), with `Header::fromComposer()` for file headers and `DocBlockHeaderFixer` for docblock headers
 - PHPStan at level `max` over `src/` and `tests/src/`, with the Symfony and PHPUnit extensions
-- Rector with `LevelSetList::UP_TO_PHP_82`, PHP 8.2 target, over `src/` and `tests/`
+- Rector with `LevelSetList::UP_TO_PHP_83`, PHP 8.3 target, over `src/` and `tests/`
 - EditorConfig is enforced through `ec` (`.editorconfig`)
 - Every PHP file declares `declare(strict_types=1);`
 

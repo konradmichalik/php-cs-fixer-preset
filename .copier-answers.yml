@@ -12,7 +12,7 @@ maintainer: konradmichalik
 own_tests: false
 package_name: php-cs-fixer-preset
 php_max: '8.6'
-php_min: '8.2'
+php_min: '8.3'
 php_namespace: KonradMichalik\PhpCsFixerPreset
 rector: true
 vendor: konradmichalik
